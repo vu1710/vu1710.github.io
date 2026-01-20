@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Đỗ Hoàng Vũ - Personal Blog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(90deg, #000000 0%, #1a1a1a 100%);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 3px solid #d4af37;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        header h1 {
+            color: #d4af37;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        header p {
+            color: #b8860b;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        nav {
+            background: #000000;
+            padding: 1rem 0;
+            text-align: center;
+            border-bottom: 1px solid #d4af37;
+        }
+
+        nav a {
+            color: #d4af37;
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            margin: 0 0.5rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            background: #d4af37;
+            color: #000000;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro-section {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #d4af37;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .intro-section h2 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .blog-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+            border-color: #d4af37;
+        }
+
+        .blog-card h3 {
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .blog-card .date {
+            color: #b8860b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-card p {
+            color: #c0c0c0;
+        }
+
+        .blog-card .read-more {
+            color: #d4af37;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .blog-card .read-more:hover {
+            color: #ffd700;
+            transform: translateX(5px);
+        }
+
+        .skills-section {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border-right: 4px solid #d4af37;
+        }
+
+        .skills-section h2 {
+            color: #d4af37;
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-item {
+            background: #0a0a0a;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid #d4af37;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: #222;
+            transform: translateX(5px);
+        }
+
+        .skill-item h4 {
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: #000000;
+            color: #d4af37;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-top: 3px solid #d4af37;
+        }
+
+        .contact-info {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info h2 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item {
+            margin: 0.8rem 0;
+            color: #c0c0c0;
+        }
+
+        .contact-item a {
+            color: #d4af37;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: #ffd700;
+        }
+
+        .highlight {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .blog-posts {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>✨ Nguyễn Đỗ Hoàng Vũ ✨</h1>
+        <p>Data Security Staff</p>
+    </header>
+
+    <nav>
+        <a href="#about">'Bout me'</a>
+        <a href="#blog">Blog</a>
+        <a href="#skills">Skin(Kỹ năng)</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="container">
+        <section id="about" class="intro-section">
+            <h2>🎯 Về Tôi</h2>
+            <p>Xin chào! Tôi là <span class="highlight">Nguyễn Đỗ Hoàng Vũ</span>, một Software Developer đam mê công nghệ và bảo mật dữ liệu. Tôi mong muốn được làm việc trong môi trường lập trình chuyên nghiệp và không ngừng trao dồi kiến thức, tích lũy kinh nghiệm để bản thân được thăng tiến hơn trong tương lai.</p>
+            <p style="margin-top: 1rem;">Hiện tại, tôi đang làm việc tại <span class="highlight">Công ty TechSun</span> với vai trò Chuyên viên Phát triển Phần mềm, chuyên về vận hành, bảo trì và phát triển hệ thống ứng dụng.</p>
+        </section>
+
+        <section id="EXP">
+            <h2 style="color: #d4af37; margin-bottom: 2rem; font-size: 2rem;">My experience & hobby</h2>
+            <div class="blog-posts">
+                <div class="blog-card">
+                    <h3>🔐 Bảo Mật Dữ Liệu Trong Ứng Dụng Mobile</h3>
+                    <p class="date">📅 15/01/2026</p>
+                    <p>Khám phá các phương pháp bảo mật dữ liệu hiện đại trong phát triển ứng dụng mobile. Từ mã hóa AES đến các biện pháp bảo vệ chống lại tấn công...</p>
+                    
+                </div>
+
+                <div class="blog-card">
+                    <h3>💻 Kinh Nghiệm Phát Triển Ứng Dụng TopCV</h3>
+                    <p class="date">📅 08/01/2026</p>
+                    <p>Chia sẻ hành trình phát triển ứng dụng TopCV trên nền tảng Android với hơn một triệu lượt tải. Những thử thách và bài học rút ra từ dự án...</p>
+                    
+                </div>
+
+                <div class="blog-card">
+                    <h3>🐍 Python: Ngôn Ngữ Lập Trình Ưa Thích</h3>
+                    <p class="date">📅 02/01/2026</p>
+                    <p>Tại sao Python trở thành ngôn ngữ lập trình yêu thích của tôi? Những ứng dụng thực tế và tips học Python hiệu quả cho người mới bắt đầu...</p>
+                    
+                </div>
+
+                <div class="blog-card">
+                    <h3>🎓 Từ Sinh Viên Đến Developer Chuyên Nghiệp</h3>
+                    <p class="date">📅 28/12/2025</p>
+                    <p>Hành trình từ ghế nhà trường Đại học Nam Cần Thơ đến môi trường làm việc chuyên nghiệp. Những kỹ năng cần thiết và cách chuẩn bị tốt nhất...</p>
+                    
+                </div>
+
+                <div class="blog-card">
+                    <h3>⚽ Cân Bằng Công Việc Và Đam Mê</h3>
+                    <p class="date">📅 20/12/2025</p>
+                    <p>Làm thế nào để cân bằng giữa công việc lập trình căng thẳng và những sở thích cá nhân như bóng đá, âm nhạc. Work-life balance là chìa khóa...</p>
+                    
+                </div>
+
+                <div class="blog-card">
+                    <h3>🌟 Tình Nguyện & Phát Triển Bản Thân</h3>
+                    <p class="date">📅 15/12/2025</p>
+                    <p>Những trải nghiệm ý nghĩa từ các hoạt động tình nguyện: Chiến dịch Mùa Hè Xanh, quyên góp cho trẻ em miền Trung. Tình nguyện giúp tôi trưởng thành...</p>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="skills-section">
+            <h2>🚀 Kỹ Năng & Chuyên Môn</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <h4>🐍 Python</h4>
+                    <p>Sử dụng thành thạo ngôn ngữ Python cho các dự án phát triển phần mềm</p>
+                </div>
+                <div class="skill-item">
+                    <h4>☕ Java</h4>
+                    <p>Phát triển ứng dụng Android với Java, kinh nghiệm thực tế từ dự án TopCV</p>
+                </div>
+                <div class="skill-item">
+                    <h4>🔐 Data Security</h4>
+                    <p>Bảo mật và theo dõi dữ liệu, đảm bảo an toàn thông tin hệ thống</p>
+                </div>
+                <div class="skill-item">
+                    <h4>👥 Làm Việc Nhóm</h4>
+                    <p>Tích cực góp ý, lên kế hoạch và phối hợp hiệu quả trong team</p>
+                </div>
+                <div class="skill-item">
+                    <h4>🌐 Tiếng Anh</h4>
+                    <p>IELTS 6.5, VSTEP - Giao tiếp và đọc tài liệu chuyên môn tốt</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-info">
+            <h2>📬 Liên Hệ</h2>
+            <div class="contact-item">
+                <strong>📧 Email:</strong> <a href="mailto:vunguyen17102004@gmail.com">vunguyen17102004@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <strong>📱 Điện thoại:</strong> <a href="tel:0794365654">0794365654</a>
+            </div>
+            <div class="contact-item">
+                <strong>🌐 Facebook:</strong> <a href="https://www.facebook.com/Vu.17102004" target="_blank">facebook.com/Vu.17102004</a>
+            </div>
+            <div class="contact-item">
+                <strong>📍 Địa chỉ:</strong> 03A, An Bình, Ninh Kiều, TP. Cần Thơ
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2026 Nguyễn Đỗ Hoàng Vũ | Made with ❤️ and ☕</p>
+        <p style="margin-top: 0.5rem; color: #b8860b;">Data Security Staff | Software Developer</p>
+    </footer>
+</body>
+</html>
